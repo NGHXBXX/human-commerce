@@ -1,0 +1,18 @@
+{
+  "title": "热泵补贴提高后，申请和兑付同步增长了吗？",
+  "region": "英格兰与威尔士",
+  "industry": "家庭供暖",
+  "event": "政府宣布提高热泵安装补贴。只看空气源热泵，观察申请和兑付是否同步增长。",
+  "announced": "2023-09-21",
+  "effective": "2023-10-23",
+  "event_url": "https://www.gov.uk/government/publications/boiler-upgrade-scheme-changes-to-grant-levels/changes-to-the-boiler-upgrade-scheme-october-2023",
+  "keywords": ["air source heat pump", "BUS grant", "installer quotation"],
+  "hypothesis": "生效月与次月合计的申请量和兑付量，相比去年同期各增长至少 30%。",
+  "threshold_pct": 30,
+  "unit": "笔",
+  "data": "bus.csv",
+  "where": {"region": "England and Wales", "technology": "Air Source Heat Pumps"},
+  "metrics": {"applications_received": "收到申请", "vouchers_issued": "发放凭证", "redemptions_paid": "完成兑付"},
+  "limits": "10 月只有部分日期实施新标准。补贴可能让申请集中到生效日附近，兑付还受办理周期影响。各阶段记录的未必是同一批家庭。",
+  "next": "向安装商核实报价与材料审核是否出现积压，再测试他们是否愿意为批量报价工具付费。"
+}

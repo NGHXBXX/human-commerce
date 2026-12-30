@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shovel Radar · 政策事件实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f0;margin:0;color:#173737;font:15px/1.65 system-ui,sans-serif}main{max-width:1060px;padding:0 27px 60px;margin:auto}
+header,.row,nav,.labels{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #b9c7bf;padding:20px 0;margin-bottom:30px}header b{letter-spacing:1px;font-size:17px}header b:before{content:"◉";margin-right:8px;color:#137b69}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.25;letter-spacing:-.04em;margin:12px 0}h2{font-size:19px;margin:0}small,.muted{color:#516963}small{font-size:13px}p{margin:7px 0}a{color:#056f63;text-underline-offset:3px}
+header span,.kicker{font-size:12px;letter-spacing:1px;color:#076f61;font-weight:650}section{padding:23px 25px;border:1px solid #d5dfd7;background:white;border-radius:13px;margin:16px 0}#lead{background:#103d3c;color:#f3fff6;border:none}#lead small{color:#b6ded2}#lead p{font-size:18px;line-height:1.5}.dates{display:flex;flex-wrap:wrap;gap:10px 30px;color:#48635d;font-size:14px;margin:18px 0}button,select{border:1px solid #ccd8d0;padding:7px 12px;max-width:100%;border-radius:8px;background:white;font:inherit;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#126b5d;color:white;border-color:#126b5d}nav{gap:6px}button:hover{border-color:#126b5d}
+.plot{display:grid;grid-template-columns:150px 1fr 100px;gap:18px;align-items:center;border-top:1px solid #e4ebe7;padding:19px 0}.barrow{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.barrow div{height:13px;background:#f1f4ef;border-radius:3px}.barrow i{height:100%;display:block;border-radius:3px;background:#1c8874}.barrow+.barrow i{background:#b7c5c2}.delta{text-align:right;font-weight:700;font-size:20px}.yes{color:#076752}.no{color:#994729}.legend{margin:17px 0 10px}.legend em{display:inline-block;width:12px;height:10px;margin:0 5px 0 0;background:#1c8874}.legend em+em{margin-left:16px;background:#b7c5c2}#conclusion{border-radius:8px;padding:13px 16px;background:#eef4ef;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid section{margin:0}summary{cursor:pointer;font-weight:600}footer{margin-top:19px}footer a{margin-right:15px}td,th{text-align:right;padding:6px 12px;border-bottom:1px solid #dde5dd;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:14px}
+@media(max-width:690px){main{padding:0 13px 34px}section{padding:16px}.grid{grid-template-columns:1fr}.plot{grid-template-columns:1fr auto;gap:7px}.bars{grid-row:2;grid-column:1/3}.delta{font-size:17px}button{padding:6px 8px;font-size:13px}header{margin-bottom:20px}}
+</style>
+<main>
+<header><b>SHOVEL RADAR</b><span>政策事件实验室　/　社区版 0.1</span></header>
+<select aria-label="切换研究案例" id="choose"></select>
+<div class="kicker" id="meta"></div><h1 id="headline"></h1><p id="event"></p>
+<div class="dates" id="dates"></div>
+<section id="lead"><small>事后提出的假设　·　示范阈值，未经样本外检验</small><p id="hyp"></p></section>
+<section>
+<div class="row"><h2>对照去年同期</h2><nav id="windows"></nav></div>
+<div class="row legend"><small id="scale"></small><small><em></em>观察期<em></em>上年同期</small></div>
+<div id="bars"></div><p id="conclusion" aria-live="polite"></p>
+<details><summary>逐月数据与算法</summary><p class="muted">同比 =（观察期数量 ÷ 上年同期数量 − 1）× 100%。合并窗口先求总量再计算同比。上年为零时跳过比较。</p><div style="overflow:auto"><table id="raw"></table></div></details>
+</section>
+<div class="grid"><section><h2>解读边界</h2><p id="limits"></p><small>数据只用于事后检验，无法证明政策因果关系或工具购买意愿。</small></section>
+<section><h2>下一步可以验证什么</h2><p id="next"></p><small id="tags"></small></section></div>
+<footer><a id="policy" target="_blank" rel="noopener">政策公告 ↗</a><a id="source" target="_blank" rel="noopener">原始统计表 ↗</a><p class="muted">欢迎补充反例、其他地区和结果数据。将案例 JSON 与有明确使用权限的 CSV 一起提交。计算完全离线运行。</p></footer></main>
+<script type="application/json" id="data">__STUDIES__</script>
+<script>
+const studies=JSON.parse(document.getElementById('data').textContent)
+const el=id=>document.getElementById(id)
+const put=(id,text)=>el(id).textContent=text
+const num=n=>n.toLocaleString('en-US')
+function make(parent,tag,txt='',cl=''){
+ const n=document.createElement(tag);n.textContent=txt;n.className=cl;parent.append(n);return n
+}
+let s
+function display(i){
+ Array.from(el('windows').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ const arr=s.series.map(v=>v.points[i]), max=Math.max(1,...arr.flatMap(p=>[p.current,p.prior]))
+ put('bars','')
+ put('scale',(i===3?s.months.slice(1).join(' 至 '):s.months[i])+'　/　单位为'+s.unit)
+ s.series.forEach((v,j)=>{
+ const p=arr[j], box=make(el('bars'),'div','','plot')
+ make(box,'b',v.label)
+ const bars=make(box,'div','','bars')
+ ;[p.current,p.prior].forEach((val,k)=>{
+ const row=make(bars,'div','','barrow')
+ make(make(row,'div'),'i').style.width=val*100/max+'%'
+ make(row,'span',num(val))
+ row.setAttribute('aria-label',(k?'去年同期':'本期')+val)
+ })
+ make(box,'div',p.pct===null?'无基数':(p.pct>0?'+':'')+p.pct.toFixed(1)+'%','delta '+(p.pct<0?'no':'yes'))
+ })
+ const pass=s.series.filter(v=>v.points[i].hit).map(v=>v.label)
+ put('conclusion',(i===3?'合计窗口':'单月观察')+' · '+(pass.length?pass.join('、')+'达到 '+s.threshold_pct+'% 的同比增幅门槛。':'没有指标达到 '+s.threshold_pct+'% 的同比增幅门槛。'))
+}
+function loadCase(index){
+ s=studies[index];put('meta',s.region+'  /  '+s.industry+'  /  历史案例');put('headline',s.title)
+ for(const k of ['event','limits','next'])put(k,s[k])
+ put('hyp',s.hypothesis);put('tags',s.keywords.join('  ·  '))
+ el('policy').href=s.event_url;el('source').href=s.source
+ put('dates','');['公告  '+s.announced,'生效  '+s.effective,'统计快照发布  '+s.released].forEach(t=>make(el('dates'),'span',t))
+ put('windows','');['前一月','生效月','次月','生效月＋次月'].forEach((t,i)=>make(el('windows'),'button',t).onclick=()=>display(i))
+ put('raw','');const head=make(el('raw'),'tr');['月份','指标','当年','上年同期'].forEach(x=>make(head,'th',x))
+ s.months.forEach((m,i)=>s.series.forEach(v=>{const row=make(el('raw'),'tr');[m,v.label,num(v.points[i].current),num(v.points[i].prior)].forEach(t=>make(row,'td',t))}))
+ display(3)
+}
+studies.forEach(s=>make(el('choose'),'option',s.title))
+el('choose').hidden=studies.length<2
+el('choose').onchange=()=>loadCase(el('choose').selectedIndex)
+loadCase(0)
+</script></html>
