@@ -1,14 +1,14 @@
-# Shovel Radar
+# Human Commerce · 人类商业
 
-**How societies change, seen through everyday commerce**
+**Understanding how societies evolve through everyday commerce**
 
 English · [简体中文](README.zh-CN.md) · [Reproduce the study](#reproduce-the-study) · [Contribute a local case](CONTRIBUTING.md)
 
 When a family changes how it heats its home, who has to learn a new trade? Who can afford the switch? Who still has to wait?
 
-Shovel Radar is a collaborative research project about how people meet everyday needs. We follow changes in policy, technology and population through household decisions, the work people do, and the goods and services that become available. Over time, we want to build a public, reproducible history of these changes across places and generations.
+Human Commerce is a collaborative research project about how people meet everyday needs. We follow changes in policy, technology and population through household decisions, the work people do, and the goods and services that become available. Over time, we want to build a public, reproducible history of these changes across places and generations.
 
-The name comes from the people who supplied tools during gold rushes. Looking at the shovel sellers brings the wider economy into view. It also raises a question that sales figures alone cannot answer. **Whose needs never show up as purchases?**
+A transaction can tell us that a family bought a heat pump. It takes local knowledge to explain who installed it, who paid up front and who waited through another winter. **Whose needs never show up as purchases?**
 
 > **Current scope** — One retrospective study, an offline viewer in Chinese, and a small Python tool for comparing monthly counts. The tables below reproduce the key findings in English. Cross-country comparisons and forecasting are research goals.
 
