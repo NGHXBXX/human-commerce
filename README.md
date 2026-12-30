@@ -6,11 +6,21 @@ English · [简体中文](README.zh-CN.md) · [Reproduce the study](#reproduce-t
 
 When a family changes how it heats its home, who has to learn a new trade? Who can afford the switch? Who still has to wait?
 
-Human Commerce is a collaborative research project about how people meet everyday needs. We follow changes in policy, technology and population through household decisions, the work people do, and the goods and services that become available. Over time, we want to build a public, reproducible history of these changes across places and generations.
+Human Commerce is a global, open research project about how people meet everyday needs, from heating their homes to getting around and caring for others. We trace how changes in policy, technology and population shape household decisions, the work people do, and the goods and services available to them.
 
 A transaction can tell us that a family bought a heat pump. It takes local knowledge to explain who installed it, who paid up front and who waited through another winter. **Whose needs never show up as purchases?**
 
-> **Current scope** — One retrospective study, an offline viewer in Chinese, and a small Python tool for comparing monthly counts. The tables below reproduce the key findings in English. Cross-country comparisons and forecasting are research goals.
+## Our vision
+
+**Understand the past. Observe the present. Explore possible futures.** We want people around the world to build a history of social change that anyone can check. We also want communities to spot emerging needs as they arise and anticipate where workers, tools or services may fall short.
+
+| Research area | A question about home heating | Our approach |
+|---|---|---|
+| Historical research | How did applications and payments change after a grant increase? | Reconstruct the path from policy to delivery using archived announcements, reporting and statistics. |
+| Real-time analysis | As applications rise, are households waiting longer for installers? | Track public notices, local reporting and industry indicators as sources update. Show both the period covered and the publication date. Label estimates of current conditions while official figures are pending. |
+| Forecasting | How likely are payments next month to exceed the count a year earlier? | Publish probabilities, evidence and evaluation rules in advance. Check each forecast when data arrive and keep the misses on record. |
+
+> **Available today** — One retrospective study, an offline viewer in Chinese, and a Python tool for comparing monthly counts. Live monitoring, nowcasting, probabilistic forecasting and cross-country comparisons are planned.
 
 ## One policy, three different signals
 
@@ -34,7 +44,15 @@ The [official release, table M1.1](https://www.gov.uk/government/statistics/boil
 2. **Follow the dates.** Separate the announcement, the effective date and the first public release of each measure. Keep the source, version, units and reuse terms.
 3. **State a testable expectation.** Choose a baseline, an observation window and a result that would challenge the explanation. Label choices made after seeing the data. The demo’s 30% threshold is illustrative.
 4. **Test competing explanations.** Compare the same months a year apart and check adjacent windows. Keep flat and negative results. A causal claim needs a credible estimate of what would have happened without the change.
-5. **Invite replication.** Publish enough to repeat the calculation. For a future prediction, record the rule before outcomes arrive and use only information available at the decision date.
+5. **Invite replication.** Publish sources, calculations and instructions. In historical backtests, use only data versions available at each forecast date. Report hypotheses chosen after seeing the outcomes separately.
+
+### How we plan to evaluate forecasts
+
+Consider a forecast for air source heat pumps in England and Wales. Will next month's grant payments outnumber those in the same month a year earlier?
+
+1. **Before the month begins**, publish a timestamped probability, the evidence and key assumptions. Specify in advance that each month's first official count will determine the outcome. Save any forecast updates as separate versions.
+2. **When results arrive**, show the original prediction alongside the outcome. Record later data revisions separately so readers can still check the first evaluation.
+3. **Over many months**, compare forecasts against a simple baseline using the Brier score (lower is better). One baseline is the share of past months with year-over-year growth in payments, using only figures available at forecast time. Check calibration too. Did events assigned a 70% probability happen about seven times in ten?
 
 ## Reproduce the study
 
@@ -54,11 +72,16 @@ Open the regenerated `index.html`. Both commands run offline using the standard 
 **Is there a local programme where applications and delivery tell different stories?** A link to a public notice, a table and a sentence explaining what one row counts are enough to start. Original-language sources are welcome.
 
 - **Know the place?** Explain a local term, eligibility rule or delay that outsiders might miss.
+- **Following a change as it unfolds?** Suggest a local indicator, how often it updates, how long publication takes and what it might help us anticipate.
 - **Work with data?** Reproduce a result, challenge the comparison or submit a case where the expected change never came.
 - **Write code or translate?** Add a validation test or help make the viewer available in another language.
 
 Use the [case proposal template](.github/ISSUE_TEMPLATE/local-case.md) in a GitHub Issue or follow the [contribution guide](CONTRIBUTING.md) for a pull request. If redistribution rights are unclear, share a source link only.
 
-### Data credit
+## Licensing and attribution
 
-The example adapts Ofgem / DESNZ’s November 2023 Boiler Upgrade Scheme statistics. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). This attribution applies to the example data. A project code licence has yet to be selected.
+- **Software** — The Python tools, tests, web templates and sample code are licensed under [Apache-2.0](LICENSE).
+- **Original content** — Original documentation, research articles and case commentary are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). This also covers original datasets the project has the right to license and explicitly marks as CC BY 4.0. Credit the authors, cite the source, link the licence and indicate any changes.
+- **Third-party material** — Data, quotations and other third-party materials retain their own terms. In the generated viewer, the code, commentary and data each keep their respective licences.
+
+The UK [monthly data](data/bus.csv) are adapted from Ofgem / DESNZ’s [November 2023 Boiler Upgrade Scheme statistics, table M1.1](https://www.gov.uk/government/statistics/boiler-upgrade-scheme-statistics-november-2023). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

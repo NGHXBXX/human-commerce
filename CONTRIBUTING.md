@@ -44,6 +44,12 @@ The current tool compares the month before the policy took effect, the effective
 - Are revisions, timing and missing groups visible? 数据修订、统计时差和被遗漏的人群是否写清楚？
 - Can the submitted work run without a model or network? Models may assist with translation. Check all factual claims against original sources. 结果应能离线复算。可以借助模型翻译，事实仍需回查原文。
 
+## Contribution licences · 贡献许可
+
+By submitting original code, you agree to share it under [Apache-2.0](LICENSE). Original documentation, articles and case commentary are shared under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). For datasets, state the licence and attribution explicitly. Only mark original datasets as CC BY 4.0 if you have the right to do so. Preserve third-party terms and credits.
+
+提交原创代码即表示同意按 [Apache-2.0](LICENSE) 授权。原创文档、文章和案例解读按 [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 授权。提交数据集时，请注明许可和署名要求。只有在拥有相应授权权利时，才可将原创数据集标为 CC BY 4.0。第三方材料请保留原许可和署名。
+
 **Example provenance / 示例来源**  
 [Ofgem / DESNZ Table M1.1](https://www.gov.uk/government/statistics/boiler-upgrade-scheme-statistics-november-2023) → [monthly CSV](data/bus.csv). The ODS monthly columns were reshaped into rows by month and technology. Filter to one technology to avoid double-counting the totals. The tool recalculates growth from counts. 原表各月列转为按月份和技术类别排列的记录。只选单一技术类别，避免把合计和分项重复相加。程序直接用笔数重算同比。
 
