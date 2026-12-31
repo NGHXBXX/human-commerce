@@ -6,15 +6,25 @@
 
 **If we could map the history of human commerce, could we predict what comes next?**
 
-When a family changes how it heats its home, who has to learn a new trade? Who can afford the switch? Who still has to wait?
+We want to build **a public atlas of human commerce that lets anyone replay the past, observe the present and explore possible futures**. Imagine a century of policy decisions, newspapers, prices, job ads and household budgets on a shared timeline. We want to understand how societies evolve by tracing how people live and earn a living.
 
-Human Commerce is a global, open research project about how people meet everyday needs, from heating their homes to getting around and caring for others. We trace how changes in policy, technology and population shape household decisions, the work people do, and the goods and services available to them.
+Try asking the atlas, “Who takes care of older people at home?” As populations age, one city might see home care agencies and shift scheduling software emerge first. Another might see meal delivery and home adaptations. Elsewhere, a family member might give up half a day of paid work to care for a parent. **A transaction that never happens can still tell us how society is changing.**
 
-A transaction can tell us that a family bought a heat pump. It takes local knowledge to explain who installed it, who paid up front and who waited through another winter. **Whose needs never show up as purchases?**
+> **Available today** — [Three reproducible historical studies](https://nghxbxx.github.io/human-commerce/?lang=en) in English and Chinese, with offline access. The world map, live monitoring and probabilistic forecasts are planned.
 
-## Our vision
+## Our vision · Move the timeline one year forward
 
-We want people around the world to build a history of social change that anyone can check. We also want communities to spot emerging needs as they arise and anticipate where workers, tools or services may fall short.
+If a city expands care subsidies while staffing stays flat, what happens to waiting times in six months? What if the city also funds training? Residents should be able to compare scenarios, inspect assumptions, see where models disagree and learn what evidence would change a forecast.
+
+We want to build three public resources together.
+
+1. **A global history anyone can check.** Contributors working in their own languages would trace how policy, technology and demographic shifts reshape household choices, occupations and supply chains. Each account would keep its sources, local interpretations and counterexamples.
+2. **A map of emerging needs.** We would track announcements, hiring, prices and delivery times to spot growing demand and potential shortages of workers, tools or services. Observations, estimates and gaps would be clearly marked.
+3. **An open experiment in forecasting.** Using quantitative indicators and rolling backtests, competing models would make predictions from the same information available at the time. Rewind a year to see what people expected, what they knew and where they were wrong.
+
+In ten years, we hope anyone can trace how an industry emerged, which early signals preceded it and which equally promising signals led nowhere.
+
+## Start with how a family heats its home
 
 | Research area | A question about home heating | Our approach |
 |---|---|---|
@@ -22,7 +32,7 @@ We want people around the world to build a history of social change that anyone 
 | Real-time analysis | As applications rise, are households waiting longer for installers? | Track public notices, local reporting and industry indicators as sources update. Show both the period covered and the publication date. Label estimates of current conditions while official figures are pending. |
 | Forecasting | How likely are payments next month to exceed the count a year earlier? | Publish probabilities, evidence and evaluation rules in advance. Check each forecast when data arrive and keep the misses on record. |
 
-> **Available today** — Three reproducible historical studies in English and Chinese, with offline access. Live monitoring, nowcasting and probabilistic forecasts are planned.
+Our first milestone is to [document 100 changes with communities around the world](https://github.com/NGHXBXX/human-commerce/issues/4). A local notice, a table or a sentence explaining what one row counts can start a study.
 
 ## Pick a question and explore the data
 
