@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" fill="none">
+ <defs>
+  <radialGradient id="sea" cx=".27" cy=".24" r=".77"><stop stop-color="#448578"/><stop offset="1" stop-color="#103e3b"/></radialGradient>
+  <pattern id="land" width="6" height="6" patternUnits="userSpaceOnUse"><circle r="2.1" cx="3" cy="3" fill="#c0e4bd"/></pattern>
+  <clipPath id="edge"><circle cx="260" cy="220" r="175"/></clipPath>
+ </defs>
+ <g stroke="#9ad0bb" opacity=".32"><circle cx="260" cy="220" r="194" stroke-dasharray="1 5"/><circle cx="260" cy="220" r="212" stroke-dasharray="2 24"/><path d="M28 220H492M260 6V434" stroke-dasharray="5 7"/></g>
+ <circle cx="260" cy="220" r="175" fill="url(#sea)" stroke="#9acdb9"/>
+ <g clip-path="url(#edge)" transform="rotate(-15 260 220)">
+  <g stroke="#94c4ad" stroke-width=".9" opacity=".5">
+   <ellipse cx="260" cy="220" rx="59" ry="175"/><ellipse cx="260" cy="220" rx="115" ry="175"/><ellipse cx="260" cy="220" rx="157" ry="175"/>
+   <path d="M260 45V395M85 220H435M95 159Q260 183 425 159M95 281Q260 257 425 281M125 108Q260 142 395 108M125 332Q260 298 395 332M170 70Q260 101 350 70M170 370Q260 339 350 370"/>
+  </g>
+  <path fill="url(#land)" d="M130 105l42-55 60-7-14 32-33 12-15 23-10-17zM76 115l36-26 28 21 3 24-19 4 15 19-9 9-23-1-9 18-16 6zM232 123l10-27 30-24 41-5 61 15 49 27 17 67-11 22-38 42-7-28-21-7-28 38-12-40-24-8-2-14-21-7-15 7-10-19-13 9 8 16-16-7-10-22-14-3-7 12-21-3 2-17 22-3 5-16 19 1 14-7-3-18zM199 130l-10-15 5-8 12 12 1 13zM191 170l37 2 16 23 32 6 15 33 24 1-36 34-5 41-36 41-17-51 4-22-10-26-35 3-29-39 13-33zM298 288l-7 37-14 2 7-27zM304 184l20 44-24 6-22-45zM358 247l26 18 8-12 13 15-20 15zM389 306l44-15-10 62-42-13zM79 243l47 34 3 44-25 47-28-12z"/>
+ </g>
+ <g stroke="#ffb461" stroke-width="2">
+  <path d="M62 310Q73 34 174 147Q298 -46 418 203Q369 191 312 311" stroke-dasharray="5 5"/>
+  <path d="M62 310Q151 97 312 311Q482 322 458 118"/>
+  <ellipse cx="260" cy="220" rx="250" ry="61" transform="rotate(-24 260 220)" stroke-width="1.2"/>
+ </g>
+ <g fill="#ffb461" stroke="#123f3c" stroke-width="3"><circle r="8" cx="174" cy="147"/><circle r="8" cx="418" cy="203"/><circle r="8" cx="312" cy="311"/><circle r="8" cx="62" cy="310"/><circle r="7" cx="458" cy="118"/></g>
+</svg>

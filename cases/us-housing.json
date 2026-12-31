@@ -1,0 +1,48 @@
+{
+  "region": "美国",
+  "short": "住宅建设许可",
+  "industry": "住宅建设",
+  "title": "低利率下，两类住宅的获批套数都增长了吗？",
+  "event": "美联储将联邦基金利率目标区间调至 0% 至 0.25%。观察同期一户住宅和至少五户的住宅楼内获批新建的住宅套数。",
+  "hypothesis": "3 月和 4 月合计，两类住宅获批套数都不低于上年同期。",
+  "limits": "每月采用当期首发报告的未季调估计值。疫情、地方审批中断及融资环境同时变化。获批套数不能代表开工或交付量。",
+  "next": "按地区比较审批和开工数据，并查看当地受理许可的办公场所是否关闭。",
+  "unit": "套",
+  "metrics": {
+    "single": "一户住宅",
+    "large": "五户及以上住宅楼内的单元"
+  },
+  "keywords": [
+    "住宅许可",
+    "利率",
+    "开工"
+  ],
+  "en": {
+    "region": "United States",
+    "short": "Building permits",
+    "industry": "Housing",
+    "title": "Did authorizations hold up for both housing types?",
+    "event": "The Fed moved its target range to 0–0.25%. We track new units authorized in single-unit buildings and buildings with at least five units.",
+    "hypothesis": "For each housing type, the March–April total at least matched the same period a year earlier.",
+    "limits": "Each monthly report provides unadjusted estimates. The pandemic, office closures and financing conditions overlapped. Permitted units may never break ground.",
+    "next": "Compare authorizations with starts by region and check which permit offices closed.",
+    "unit": "units",
+    "metrics": {
+      "single": "Single-unit buildings",
+      "large": "Buildings with 5+ units"
+    },
+    "keywords": [
+      "permits",
+      "rates",
+      "housing starts"
+    ]
+  },
+  "announced": "2020-03-15",
+  "effective": "2020-03-16",
+  "event_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a1.htm",
+  "credit": "U.S. Census Bureau / HUD · New Residential Construction · Table 1b",
+  "data": "us-housing.csv",
+  "where": {},
+  "threshold_pct": 0,
+  "release_mode": "monthly_pairs"
+}

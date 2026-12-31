@@ -1,73 +1,190 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人类商业 · Human Commerce · 政策事件实验室</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Commerce · 人类商业</title>
+<meta name="description" content="If we could map the history of human commerce, could we predict what comes next?">
+<meta property="og:title" content="Human Commerce · 人类商业">
+<meta property="og:description" content="If we could map the history of human commerce, could we predict what comes next?">
+<meta property="og:image" content="https://nghxbxx.github.io/human-commerce/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="__MARK__">
 <style>
-*{box-sizing:border-box}body{background:#f4f5f0;margin:0;color:#173737;font:15px/1.65 system-ui,sans-serif}main{max-width:1060px;padding:0 27px 60px;margin:auto}
-header,.row,nav,.labels{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #b9c7bf;padding:20px 0;margin-bottom:30px}header b{letter-spacing:1px;font-size:17px}header b:before{content:"◉";margin-right:8px;color:#137b69}
-h1{font-size:clamp(26px,4vw,39px);line-height:1.25;letter-spacing:-.04em;margin:12px 0}h2{font-size:19px;margin:0}small,.muted{color:#516963}small{font-size:13px}p{margin:7px 0}a{color:#056f63;text-underline-offset:3px}
-header span,.kicker{font-size:12px;letter-spacing:1px;color:#076f61;font-weight:650}section{padding:23px 25px;border:1px solid #d5dfd7;background:white;border-radius:13px;margin:16px 0}#lead{background:#103d3c;color:#f3fff6;border:none}#lead small{color:#b6ded2}#lead p{font-size:18px;line-height:1.5}.dates{display:flex;flex-wrap:wrap;gap:10px 30px;color:#48635d;font-size:14px;margin:18px 0}button,select{border:1px solid #ccd8d0;padding:7px 12px;max-width:100%;border-radius:8px;background:white;font:inherit;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#126b5d;color:white;border-color:#126b5d}nav{gap:6px}button:hover{border-color:#126b5d}
-.plot{display:grid;grid-template-columns:150px 1fr 100px;gap:18px;align-items:center;border-top:1px solid #e4ebe7;padding:19px 0}.barrow{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.barrow div{height:13px;background:#f1f4ef;border-radius:3px}.barrow i{height:100%;display:block;border-radius:3px;background:#1c8874}.barrow+.barrow i{background:#b7c5c2}.delta{text-align:right;font-weight:700;font-size:20px}.yes{color:#076752}.no{color:#994729}.legend{margin:17px 0 10px}.legend em{display:inline-block;width:12px;height:10px;margin:0 5px 0 0;background:#1c8874}.legend em+em{margin-left:16px;background:#b7c5c2}#conclusion{border-radius:8px;padding:13px 16px;background:#eef4ef;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid section{margin:0}summary{cursor:pointer;font-weight:600}footer{margin-top:19px}footer a{margin-right:15px}td,th{text-align:right;padding:6px 12px;border-bottom:1px solid #dde5dd;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:14px}
-@media(max-width:690px){main{padding:0 13px 34px}section{padding:16px}.grid{grid-template-columns:1fr}.plot{grid-template-columns:1fr auto;gap:7px}.bars{grid-row:2;grid-column:1/3}.delta{font-size:17px}button{padding:6px 8px;font-size:13px}header{margin-bottom:20px}}
+:root{--ink:#103d39;--green:#126c5c;--muted:#526965;--line:#d5dfd8;--paper:#f6f6ef;--gold:#ffb461}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+main,header,.hero,footer{width:min(1100px,92%);margin:auto}a{color:var(--green);text-underline-offset:4px}
+.row,header,nav,footer,.brand,.links,.dates,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,header,footer{justify-content:space-between}header{padding:15px 0}.brand{font-weight:700;font-size:20px;letter-spacing:-.6px}
+.brand img{width:38px}button{background:transparent;color:inherit;font:inherit;font-size:14px;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid #bbcfc6}
+button:hover{border-color:var(--green);background:#e8f1e5}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #bc671b;outline-offset:3px}.links{font-size:14px;gap:20px}
+.banner{background:#103d39;color:#fffdf4;overflow:hidden}.hero{display:grid;grid-template-columns:1fr 30%;align-items:center;position:relative;padding:36px 0}
+.hero img{position:absolute;right:-1%;width:32%;top:50%;transform:translateY(-50%)}.eyebrow,#meta{font-size:12px;letter-spacing:1.7px;font-weight:700;text-transform:uppercase}
+.eyebrow{color:#d3f2cd}.eyebrow:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:var(--gold)}
+h1{font:normal clamp(30px,3.3vw,46px)/1.1 Georgia,serif;letter-spacing:-.028em;margin:14px 0 0;text-wrap:balance}
+:lang(zh-CN) h1{font:600 clamp(24px,3vw,36px)/1.5 system-ui,sans-serif;letter-spacing:0}
+#cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:24px 0 30px}
+#cases button{text-align:left;background:white;padding:13px 16px;font-size:17px;font-weight:650;line-height:1.5;border:1px solid var(--line)}
+#cases button:hover{border-color:#367b6a}#cases button[aria-pressed=true]{background:#e1efe4;color:var(--ink);border-color:var(--green);box-shadow:inset 4px 0 var(--green)}
+#cases small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-bottom:3px}
+#meta{color:var(--green)}h2{font:normal clamp(26px,3vw,36px)/1.23 Georgia,serif;letter-spacing:-.025em;margin:7px 0}
+:lang(zh-CN) h2{font:650 clamp(22px,3vw,31px)/1.4 system-ui,sans-serif}
+h3{font-size:18px;margin:0}p{margin:7px 0}.dates,small,.key,.muted{font-size:13px;color:var(--muted)}.dates{gap:8px 24px;margin-top:12px}.dates b{font-weight:600}
+section{background:white;border-radius:14px;border:1px solid var(--line);padding:24px;margin:20px 0}
+nav{gap:5px}.key{margin:16px 0 12px;gap:12px}.key span:before{content:"";display:inline-block;width:11px;height:11px;background:#218572;margin-right:5px}.key span+span:before{background:#b6c9c4}
+#scale{margin-right:auto}.plot{display:grid;grid-template-columns:195px 1fr 130px;align-items:center;gap:14px;border-top:1px solid #e1e9e3;padding:14px 0}
+.bar{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}.bar div{height:13px;background:#f6f8f4}.bar i{display:block;background:#218572;height:100%;border-radius:2px}.bar+.bar i{background:#b6c9c4}
+.delta{text-align:right;font-variant-numeric:tabular-nums;font-size:22px;font-weight:650;color:var(--green)}.down{color:#aa4826}
+.readout{padding:14px 18px;background:#eef4ee;border-radius:8px;margin:6px 0 14px}.readout p{margin:4px 0}
+summary{cursor:pointer;font-size:15px;font-weight:600}table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid section{margin:0}.grid p{font-size:15px}
+#refs{margin:24px 0;gap:7px 22px;font-size:14px}.invite{background:#e5efe4;border:0}
+footer{padding:18px 0 36px;border-top:1px solid #c6d3ca;font-size:14px}
+@media(max-width:740px){.brand{font-size:16px;gap:7px}.brand img{width:30px}header .links{gap:11px}header{gap:6px}button{padding:8px 9px;font-size:13px}.hero{display:block;padding:25px 0}.hero img{width:190px;opacity:.2;right:-72px}.hero div{position:relative;z-index:1}h1{font-size:29px}
+#cases{grid-template-columns:1fr;margin:15px 0 22px;gap:6px}#cases button{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:14px}#cases small{font-size:11px;text-align:right;margin:0}
+.grid{grid-template-columns:1fr;gap:12px}.plot{grid-template-columns:1fr auto;gap:5px;font-size:14px}.bars{grid-area:2/1/3/3}.delta{font-size:18px}.bar{grid-template-columns:1fr 68px;font-size:13px}section{padding:16px}.dates{gap:4px 12px}.key{flex-wrap:wrap}#scale{width:100%}#windows{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:5px}#windows button{font-size:12px;padding:9px 3px}#raw{font-size:12px;table-layout:fixed}#raw td,#raw th{padding:6px 1px;white-space:normal;overflow-wrap:anywhere}#raw td:first-child{white-space:nowrap}#raw th:first-child{width:20%}#raw th:nth-child(2){width:29%}.links a{font-size:13px}}
 </style>
+</head>
+<body>
+<header><div class="brand"><img src="__MARK__" alt="">Human Commerce</div>
+<div class="links"><a href="https://github.com/NGHXBXX/human-commerce">GitHub ↗</a><button id="lang"></button></div></header>
+<div class="banner"><div class="hero"><div><div class="eyebrow" id="tag"></div><h1 id="motto"></h1></div><img src="__GLOBE__" alt=""></div></div>
 <main>
-<header><b>人类商业 · HUMAN COMMERCE</b><span>政策事件实验室　/　社区版 0.1</span></header>
-<select aria-label="切换研究案例" id="choose"></select>
-<div class="kicker" id="meta"></div><h1 id="headline"></h1><p id="event"></p>
-<div class="dates" id="dates"></div>
-<section id="lead"><small>事后提出的假设　·　示范阈值，未经样本外检验</small><p id="hyp"></p></section>
+<nav id="cases"></nav>
+<div class="row"><span id="meta"></span><a id="permalink" class="muted"></a></div>
+<h2 id="title"></h2><p id="event"></p><div class="dates" id="dates"></div>
 <section>
-<div class="row"><h2>对照去年同期</h2><nav id="windows"></nav></div>
-<div class="row legend"><small id="scale"></small><small><em></em>观察期<em></em>上年同期</small></div>
-<div id="bars"></div><p id="conclusion" aria-live="polite"></p>
-<details><summary>逐月数据与算法</summary><p class="muted">同比 =（观察期数量 ÷ 上年同期数量 − 1）× 100%。合并窗口先求总量再计算同比。上年为零时跳过比较。</p><div style="overflow:auto"><table id="raw"></table></div></details>
+<div class="row"><h3 id="compare"></h3><nav id="windows"></nav></div>
+<div class="key"><b id="scale"></b><span id="cur"></span><span id="prior"></span></div>
+<div id="bars"></div>
+<div class="readout"><small id="note"></small><p id="hyp"></p><strong id="result" aria-live="polite"></strong></div>
+<details id="method"><summary id="rows"></summary><p id="math" class="muted"></p><div style="overflow:auto"><table id="raw"></table></div></details>
 </section>
-<div class="grid"><section><h2>解读边界</h2><p id="limits"></p><small>数据只用于事后检验，无法证明政策因果关系或工具购买意愿。</small></section>
-<section><h2>下一步可以验证什么</h2><p id="next"></p><small id="tags"></small></section></div>
-<footer><a id="policy" target="_blank" rel="noopener">政策公告 ↗</a><a id="source" target="_blank" rel="noopener">原始统计表 ↗</a><p class="muted">欢迎补充反例、其他地区和结果数据。将案例 JSON 与有明确使用权限的 CSV 一起提交。计算完全离线运行。</p></footer></main>
+<div class="grid">
+<section><h3 id="caution"></h3><p id="limits"></p><small id="warning"></small></section>
+<section><h3 id="follow"></h3><p id="next"></p><small id="tags"></small></section>
+</div>
+<div class="links" id="refs"></div><small id="credit"></small>
+<section class="invite"><h3 id="contest"></h3><p id="ask"></p>
+<div class="links"><a id="participate" href="https://github.com/NGHXBXX/human-commerce/issues/new?template=local-case.md"></a><a id="tasks" href="https://github.com/NGHXBXX/human-commerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"></a></div></section>
+</main>
+<footer><span id="scope"></span><a id="guide"></a></footer>
 <script type="application/json" id="data">__STUDIES__</script>
 <script>
 const studies=JSON.parse(document.getElementById('data').textContent)
-const el=id=>document.getElementById(id)
-const put=(id,text)=>el(id).textContent=text
+const byId=id=>document.getElementById(id)
+const put=(id,text)=>byId(id).textContent=text
+const repo='https://github.com/NGHXBXX/human-commerce'
+const site='https://nghxbxx.github.io/human-commerce/'
+const q=new URLSearchParams(location.search)
+let zh=q.has('lang')?q.get('lang')==='zh':navigator.language.startsWith('zh')
+let active=Math.max(0,studies.findIndex(s=>s.slug===q.get('case')))
+let win=['0','1','2','3'].includes(q.get('w'))?Number(q.get('w')):3
+const t=(cn,en)=>zh?cn:en
+const local=s=>zh?s:(s.en||s)
 const num=n=>n.toLocaleString('en-US')
-function make(parent,tag,txt='',cl=''){
- const n=document.createElement(tag);n.textContent=txt;n.className=cl;parent.append(n);return n
+function add(parent,tag,text='',cl=''){
+ const node=document.createElement(tag)
+ node.textContent=text
+ node.className=cl
+ parent.append(node)
+ return node
 }
-let s
-function display(i){
- Array.from(el('windows').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- const arr=s.series.map(v=>v.points[i]), max=Math.max(1,...arr.flatMap(p=>[p.current,p.prior]))
+function link(parent,text,url){
+ const node=add(parent,'a',text)
+ node.href=url
+ return node
+}
+function select(nav,index){
+ Array.from(byId(nav).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+}
+function compare(){
+ const s=studies[active], c=local(s)
+ select('windows',win)
+ const params=new URLSearchParams({lang:t('zh','en'),case:s.slug,w:win})
+ byId('permalink').href=site+'?'+params
+ if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'','?'+params)
+ const points=s.series.map(v=>v.points[win])
+ const max=Math.max(1,...points.flatMap(p=>[p.current,p.prior]))
+ put('scale',(win===3?s.months.slice(1).join(' – '):s.months[win])+' · '+c.unit)
  put('bars','')
- put('scale',(i===3?s.months.slice(1).join(' 至 '):s.months[i])+'　/　单位为'+s.unit)
- s.series.forEach((v,j)=>{
- const p=arr[j], box=make(el('bars'),'div','','plot')
- make(box,'b',v.label)
- const bars=make(box,'div','','bars')
- ;[p.current,p.prior].forEach((val,k)=>{
- const row=make(bars,'div','','barrow')
- make(make(row,'div'),'i').style.width=val*100/max+'%'
- make(row,'span',num(val))
- row.setAttribute('aria-label',(k?'去年同期':'本期')+val)
+ const pass=[]
+ s.series.forEach((v,i)=>{
+  const point=points[i], name=c.metrics[v.key], plot=add(byId('bars'),'div','','plot')
+  add(plot,'b',name)
+  const bars=add(plot,'div','','bars')
+  for(const [k,value] of [point.current,point.prior].entries()){
+   const row=add(bars,'div','','bar')
+   add(add(row,'div'),'i').style.width=(100*value/max)+'%'
+   add(row,'span',num(value))
+   row.setAttribute('aria-label',byId(k?'prior':'cur').textContent+' '+num(value))
+  }
+  const x=point.pct
+  add(plot,'div',x===null?t('无基数','N/A'):(x>0?'+':'')+x.toFixed(1)+'%','delta'+(x<0?' down':''))
+  if(point.hit)pass.push(name)
  })
- make(box,'div',p.pct===null?'无基数':(p.pct>0?'+':'')+p.pct.toFixed(1)+'%','delta '+(p.pct<0?'no':'yes'))
+ const count=pass.length+' / '+points.length
+ put('result',t('当前窗口达到 '+s.threshold_pct+'% 同比门槛的指标有 '+count+' 项','Metrics meeting the '+s.threshold_pct+'% threshold in this window · '+count)+(pass.length?' — '+pass.join(t('、',', ')):''))
+}
+function render(){
+ const s=studies[active], c=local(s)
+ document.documentElement.lang=t('zh-CN','en')
+ document.title=(c.short||c.title)+' · Human Commerce'
+ const labels={
+  lang:t('English','中文'),tag:t('人类商业　/　开放研究计划','Human Commerce   /   Open research'),
+  motto:t('如果我们能够收集全人类过去的商业活动，能否在一定程度上预测人类社会的未来？','If we could map the history of human commerce, could we predict what comes next?'),
+  meta:[c.region,c.industry,t('历史案例','Historical study')].join('   /   '),
+  permalink:t('本视图链接 ↗','Link to this view ↗'),title:c.title,event:c.event,
+  compare:t('对照去年同期','Year-over-year change'),cur:t('观察期','Study period'),prior:t('上年同期','Year earlier'),
+  note:t('事后提出的两月假设 · 门槛仅供演示','Retrospective two-month hypothesis · Illustrative threshold'),
+  hyp:c.hypothesis,rows:t('逐月数据与算法','Monthly counts and method'),
+  math:t('同比 =（观察期数量 ÷ 上年同期数量 − 1）× 100%。合并窗口先求总量再计算同比。上年为零时跳过比较。','Year-over-year change = (current ÷ year earlier − 1) × 100%. For combined months, add counts before dividing. A zero baseline has no percentage change.'),
+  caution:t('如何解读','Reading the numbers'),limits:c.limits,warning:t('同期变化无法单独证明因果关系。','Co-occurring changes alone do not establish causality.'),
+  follow:t('接下来可以查什么？','What could we check next?'),next:c.next,tags:c.keywords.join(' · '),
+  contest:t('一个世界，一百个变化','One World, 100 Changes'),
+  ask:t('你生活的地方发生了什么变化？分享一份公开资料，告诉我们表里的一行代表什么。可以用自己的语言，无需写代码。','What changed where you live? Share a public source and explain what one row counts. Any language is welcome. No code needed.'),
+  participate:t('提交本地案例 ↗','Suggest a case ↗'),tasks:t('查看新手任务 ↗','Starter tasks ↗'),
+  guide:t('研究方法与许可证 ↗','Methods and licences ↗'),scope:t('当前仅提供历史研究。实时监测和预测仍在规划中。','Historical studies only. Live monitoring and forecasts are planned.')
+ }
+ for(const [id,value] of Object.entries(labels))put(id,value)
+ byId('guide').href=repo+'/blob/main/'+t('README.zh-CN.md','README.md')
+ byId('cases').setAttribute('aria-label',t('选择案例','Select a case'))
+ byId('windows').setAttribute('aria-label',t('观察窗口','Comparison window'))
+ put('cases','')
+ studies.forEach((study,i)=>{
+  const b=add(byId('cases'),'button')
+  add(b,'small',local(study).region+' · '+study.effective.slice(0,4))
+  add(b,'span',local(study).short||local(study).title)
+  b.onclick=()=>{if(active!==i){active=i;render();byId('cases').children[i].focus({preventScroll:true})}}
  })
- const pass=s.series.filter(v=>v.points[i].hit).map(v=>v.label)
- put('conclusion',(i===3?'合计窗口':'单月观察')+' · '+(pass.length?pass.join('、')+'达到 '+s.threshold_pct+'% 的同比增幅门槛。':'没有指标达到 '+s.threshold_pct+'% 的同比增幅门槛。'))
+ select('cases',active)
+ put('dates','')
+ for(const [label,date] of [[t('公告','Announced'),s.announced],[t('生效','Effective'),s.effective],[s.release_mode==='monthly_pairs'?t('最后一期发布','Last release'):t('统计发布','Data released'),s.released]]){
+  add(byId('dates'),'span',label+'  '+date)
+ }
+ put('windows','')
+ t(['前一月','生效月','次月','生效月＋次月'],['Before','Effective month','Next month','Effective + next']).forEach((v,i)=>{
+  add(byId('windows'),'button',v).onclick=()=>{win=i;compare()}
+ })
+ put('raw','')
+ const head=add(byId('raw'),'tr')
+ for(const h of [t('月份','Month'),t('指标','Measure'),labels.cur,labels.prior])add(head,'th',h)
+ s.months.forEach((m,i)=>s.series.forEach(v=>{
+  const row=add(byId('raw'),'tr')
+  for(const cell of [m,c.metrics[v.key],num(v.points[i].current),num(v.points[i].prior)])add(row,'td',cell)
+ }))
+ put('refs','')
+ link(byId('refs'),t('公告原文 ↗','Announcement ↗'),s.event_url)
+ for(const r of s.release_mode==='monthly_pairs'?s.sources:[s.sources[2]]){
+  link(byId('refs'),t('统计表 ','Data ')+r.released+' ↗',r.url)
+ }
+ link(byId('refs'),'CSV ↗',repo+'/blob/main/data/'+s.data)
+ put('credit','')
+ if(s.credit_url)link(byId('credit'),s.credit+' · Contains public sector information licensed under the Open Government Licence v3.0.',s.credit_url)
+ else put('credit',s.credit||'')
+ compare()
 }
-function loadCase(index){
- s=studies[index];put('meta',s.region+'  /  '+s.industry+'  /  历史案例');put('headline',s.title)
- for(const k of ['event','limits','next'])put(k,s[k])
- put('hyp',s.hypothesis);put('tags',s.keywords.join('  ·  '))
- el('policy').href=s.event_url;el('source').href=s.source
- put('dates','');['公告  '+s.announced,'生效  '+s.effective,'统计快照发布  '+s.released].forEach(t=>make(el('dates'),'span',t))
- put('windows','');['前一月','生效月','次月','生效月＋次月'].forEach((t,i)=>make(el('windows'),'button',t).onclick=()=>display(i))
- put('raw','');const head=make(el('raw'),'tr');['月份','指标','当年','上年同期'].forEach(x=>make(head,'th',x))
- s.months.forEach((m,i)=>s.series.forEach(v=>{const row=make(el('raw'),'tr');[m,v.label,num(v.points[i].current),num(v.points[i].prior)].forEach(t=>make(row,'td',t))}))
- display(3)
-}
-studies.forEach(s=>make(el('choose'),'option',s.title))
-el('choose').hidden=studies.length<2
-el('choose').onchange=()=>loadCase(el('choose').selectedIndex)
-loadCase(0)
-</script></html>
+byId('lang').onclick=()=>{zh=!zh;render()}
+render()
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "region": "日本",
+  "short": "跨境旅行",
+  "industry": "旅游出行",
+  "title": "恢复自由行后，入境和出境人次都翻倍了吗？",
+  "event": "日本解除外国游客限跟团入境的要求，并恢复部分免签安排。对比访日外客和日本人出境人次。",
+  "hypothesis": "10 月和 11 月合计，访日外客和日本人出境人次均至少达到上年同期的两倍。",
+  "limits": "2021 年同期仍有严格限制，低基数放大了增幅。访日外客包含部分非观光旅客。2022 年数据为暂定值或估计值，不能据此判断旅游收入已恢复。",
+  "next": "对照 2019 年同期，并查找国际航班座位数和酒店入住率，看看客流与当地消费是否同步。",
+  "unit": "人次",
+  "metrics": {
+    "arrivals": "访日外客",
+    "departures": "日本人出境"
+  },
+  "keywords": [
+    "入境政策",
+    "航班",
+    "酒店"
+  ],
+  "en": {
+    "region": "Japan",
+    "short": "Border reopening",
+    "industry": "Travel",
+    "title": "Did inbound and outbound trips both double?",
+    "event": "Japan lifted the package tour requirement for foreign tourists and resumed visa exemptions for eligible travellers. Compare visitor arrivals with trips abroad by Japanese nationals.",
+    "hypothesis": "Both counts at least doubled in October and November combined compared with the same months a year earlier.",
+    "limits": "Restrictions in 2021 left a very low baseline. Arrivals include some non-tourist visitors. The 2022 counts are provisional or estimated and do not measure tourism revenue.",
+    "next": "Compare with 2019 and check flight capacity and hotel occupancy. Did local spending recover alongside arrivals?",
+    "unit": "trips",
+    "metrics": {
+      "arrivals": "Visitor arrivals",
+      "departures": "Japanese trips abroad"
+    },
+    "keywords": [
+      "borders",
+      "flights",
+      "hotels"
+    ]
+  },
+  "announced": "2022-09-26",
+  "effective": "2022-10-11",
+  "event_url": "https://www.mofa.go.jp/ca/fna/page22e_000921.html",
+  "credit": "日本政府観光局 (JNTO) / JAPAN NATIONAL TOURISM ORGANIZATION · p. 3",
+  "data": "jp-travel.csv",
+  "where": {},
+  "threshold_pct": 100
+}

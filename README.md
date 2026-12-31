@@ -1,8 +1,10 @@
 # Human Commerce · 人类商业
 
-**Understanding how societies evolve through everyday commerce**
+[![If we could map the history of human commerce, could we predict what comes next?](assets/cover.jpg)](https://nghxbxx.github.io/human-commerce/?lang=en)
 
-English · [简体中文](README.zh-CN.md) · [Reproduce the study](#reproduce-the-study) · [Contribute a local case](CONTRIBUTING.md)
+[Open the dashboard](https://nghxbxx.github.io/human-commerce/?lang=en) · [简体中文](README.zh-CN.md) · [Reproduce the study](#reproduce-the-study) · [Starter tasks](https://github.com/NGHXBXX/human-commerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+
+**If we could map the history of human commerce, could we predict what comes next?**
 
 When a family changes how it heats its home, who has to learn a new trade? Who can afford the switch? Who still has to wait?
 
@@ -12,7 +14,7 @@ A transaction can tell us that a family bought a heat pump. It takes local knowl
 
 ## Our vision
 
-**Understand the past. Observe the present. Explore possible futures.** We want people around the world to build a history of social change that anyone can check. We also want communities to spot emerging needs as they arise and anticipate where workers, tools or services may fall short.
+We want people around the world to build a history of social change that anyone can check. We also want communities to spot emerging needs as they arise and anticipate where workers, tools or services may fall short.
 
 | Research area | A question about home heating | Our approach |
 |---|---|---|
@@ -20,7 +22,17 @@ A transaction can tell us that a family bought a heat pump. It takes local knowl
 | Real-time analysis | As applications rise, are households waiting longer for installers? | Track public notices, local reporting and industry indicators as sources update. Show both the period covered and the publication date. Label estimates of current conditions while official figures are pending. |
 | Forecasting | How likely are payments next month to exceed the count a year earlier? | Publish probabilities, evidence and evaluation rules in advance. Check each forecast when data arrive and keep the misses on record. |
 
-> **Available today** — One retrospective study, an offline viewer in Chinese, and a Python tool for comparing monthly counts. Live monitoring, nowcasting, probabilistic forecasting and cross-country comparisons are planned.
+> **Available today** — Three reproducible historical studies in English and Chinese, with offline access. Live monitoring, nowcasting and probabilistic forecasts are planned.
+
+## Pick a question and explore the data
+
+| Study | Two months compared with a year earlier | What would you check? |
+|---|---|---|
+| [England and Wales · Heat pump grants](https://nghxbxx.github.io/human-commerce/?lang=en&case=uk-heat-pumps&w=3) | Applications rose 77.6% while payments fell 9.1%. | Why does the picture change in the second month? |
+| [Japan · Border reopening](https://nghxbxx.github.io/human-commerce/?lang=en&case=jp-travel&w=3) | Visitor arrivals rose from 42,795 to 1,433,100. | The 2021 baseline was low. How does 2019 compare? |
+| [United States · Housing permits](https://nghxbxx.github.io/human-commerce/?lang=en&case=us-housing&w=3) | Authorized units fell 2.3% in single-unit buildings and 13.9% in buildings with five or more units. | How many projects broke ground? |
+
+Switch months, inspect the source tables and share a specific language, study and window using **Link to this view**.
 
 ## One policy, three different signals
 
@@ -56,7 +68,7 @@ Consider a forecast for air source heat pumps in England and Wales. Will next mo
 
 ## Reproduce the study
 
-Download the project and open [index.html](index.html) locally. Switch from **生效月** (effective month) to **次月** (following month), then **生效月＋次月** (combined). The chart compares each period with the same months a year earlier.
+Download the project and open [index.html](index.html) locally. Select English and the heat pump study. Switch from **Effective month** to **Next month**, then **Effective + next**. The chart compares each period with the same months a year earlier.
 
 To rebuild from the [case definition](cases/uk-heat-pumps.json) and [monthly data](data/bus.csv), run these commands from the project directory with Python 3.9 or later.
 
@@ -67,7 +79,9 @@ python3 build.py
 
 Open the regenerated `index.html`. Both commands run offline using the standard library. No model, API key or GPU is required.
 
-## Bring one observation from where you live
+## One World, 100 Changes
+
+Help document 100 local changes. [Suggest a case](https://github.com/NGHXBXX/human-commerce/issues/new?template=local-case.md) or [take a starter task](https://github.com/NGHXBXX/human-commerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). A correction or a counterexample is welcome.
 
 **Is there a local programme where applications and delivery tell different stories?** A link to a public notice, a table and a sentence explaining what one row counts are enough to start. Original-language sources are welcome.
 
@@ -85,3 +99,7 @@ Use the [case proposal template](.github/ISSUE_TEMPLATE/local-case.md) in a GitH
 - **Third-party material** — Data, quotations and other third-party materials retain their own terms. In the generated viewer, the code, commentary and data each keep their respective licences.
 
 The UK [monthly data](data/bus.csv) are adapted from Ofgem / DESNZ’s [November 2023 Boiler Upgrade Scheme statistics, table M1.1](https://www.gov.uk/government/statistics/boiler-upgrade-scheme-statistics-november-2023). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+The [Japan series](data/jp-travel.csv) comes from 日本政府観光局 (JNTO) / JAPAN NATIONAL TOURISM ORGANIZATION, [November 2022 release, p. 3](https://www.jnto.go.jp/news/20221221_monthly.pdf#page=3). Figures for 2022 are provisional or estimated. The [US series](data/us-housing.csv) uses the Census Bureau and HUD reports for [February](https://www.census.gov/construction/nrc/pdf/newresconst_202002.pdf#page=3), [March](https://www.census.gov/construction/nrc/pdf/newresconst_202003.pdf#page=3) and [April](https://www.census.gov/construction/nrc/pdf/newresconst_202004.pdf#page=3). We multiplied each unadjusted US figure in Table 1b by 1,000 to convert thousands of units to units.
+
+[Logo](assets/mark.svg) · [Bilingual cover](assets/cover.jpg) · [Cover source](assets/cover.html)

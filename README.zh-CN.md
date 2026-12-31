@@ -1,8 +1,10 @@
 # 人类商业 · Human Commerce
 
-**透过日常商业活动，理解人类社会的演进**
+[![如果我们能够收集全人类过去的商业活动，能否在一定程度上预测人类社会的未来？](assets/cover.jpg)](https://nghxbxx.github.io/human-commerce/?lang=zh)
 
-[English](README.md) · 简体中文 · [复现实验](#复现实验) · [贡献本地案例](CONTRIBUTING.md)
+[打开中文看板](https://nghxbxx.github.io/human-commerce/?lang=zh) · [English](README.md) · [复现实验](#复现实验) · [新手任务](https://github.com/NGHXBXX/human-commerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+
+**如果我们能够收集全人类过去的商业活动，能否在一定程度上预测人类社会的未来？**
 
 当一个家庭换了取暖方式，哪些人得学一门新手艺？谁负担得起这笔开销？又有谁还在等？
 
@@ -12,7 +14,7 @@
 
 ## 项目愿景
 
-**理解过去，观察现在，探索未来。** 我们希望各地的贡献者一起写下一部可以复核的社会变迁史，也让人们能在变化发生时看见新的需求，提前判断哪些地方可能缺少人手、工具或服务。
+我们希望各地的贡献者一起写下一部可以复核的社会变迁史，也让人们能在变化发生时看见新的需求，提前判断哪些地方可能缺少人手、工具或服务。
 
 | 研究方向 | 以家庭供暖为例 | 我们的做法 |
 |---|---|---|
@@ -20,7 +22,17 @@
 | 实时分析 | 申请开始增加时，安装排期也在变长吗？ | 随来源更新追踪公告、当地报道和行业指标，标明数据覆盖期与发布时间。官方统计尚未发布时，单独标注对当下的估计。 |
 | 未来预测 | 下个月的兑付笔数有多大概率超过上年同月？ | 提前公开预测概率、依据和验证规则，等数据发布后逐项核对，保留预测失误。 |
 
-> **当前进展**　已有一个回顾性案例、一个中文离线看板和一套比较月度数据的 Python 工具。实时监测、当期估计、概率预测和跨国比较仍在规划中。
+> **当前进展**　三个可复算的历史案例，支持中英文切换和离线阅读。实时监测、当期估计与概率预测仍在规划中。
+
+## 选一个问题，从数据开始
+
+| 案例 | 两个月合计与上年同期相比 | 值得追问 |
+|---|---|---|
+| [英格兰与威尔士 · 热泵补贴](https://nghxbxx.github.io/human-commerce/?lang=zh&case=uk-heat-pumps&w=3) | 申请增加 77.6%，兑付减少 9.1% | 只看次月，结论为什么会变？ |
+| [日本 · 恢复自由行](https://nghxbxx.github.io/human-commerce/?lang=zh&case=jp-travel&w=3) | 访日外客从 42,795 增至 1,433,100 人次 | 2021 年基数很低。与 2019 年相比呢？ |
+| [美国 · 住宅建设许可](https://nghxbxx.github.io/human-commerce/?lang=zh&case=us-housing&w=3) | 一户住宅获批套数减少 2.3%，五户及以上住宅楼内的获批套数减少 13.9% | 同期有多少住宅真正开工？ |
+
+切换月份，查看原表，再用「本视图链接」分享当前语言、案例与观察窗口。
 
 ## 一项补贴，三个不同的信号
 
@@ -56,7 +68,7 @@
 
 ## 复现实验
 
-下载项目，在本地浏览器打开 [index.html](index.html)。依次选择「生效月」「次月」「生效月＋次月」，比较各阶段与上年同期的差异。
+下载项目，在本地浏览器打开 [index.html](index.html)，选择中文和热泵补贴案例。依次选择「生效月」「次月」「生效月＋次月」，比较各阶段与上年同期的差异。
 
 如需从[案例配置](cases/uk-heat-pumps.json)和[月度数据](data/bus.csv)重新生成看板，请在项目目录下用 Python 3.9 或更高版本运行以下命令。
 
@@ -67,7 +79,9 @@ python3 build.py
 
 再次打开生成的 `index.html` 即可。测试和构建只使用 Python 标准库，全程离线，无需大模型、API 密钥或 GPU。
 
-## 从你生活的地方带来一条观察
+## 一个世界，一百个变化
+
+我们想和各地的贡献者一起记录 100 个变化。你可以[提交本地案例](https://github.com/NGHXBXX/human-commerce/issues/new?template=local-case.md)，也可以[认领新手任务](https://github.com/NGHXBXX/human-commerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)。欢迎补充反例或纠正已有解读。
 
 **你所在的地区，有没有一项公共服务，申请量与实际交付量讲了两个不同的故事？** 一份公告、一张公开统计表，再用一句话说明表里的一笔记录代表什么，就可以开始。欢迎保留当地语言的原文。
 
@@ -85,3 +99,7 @@ python3 build.py
 - **第三方材料**　数据、引文等各自保留原许可。生成的看板中，代码、解读和数据分别适用各自的许可。
 
 英国案例的 [月度数据](data/bus.csv) 改编自 Ofgem / DESNZ 发布的 [2023 年 11 月锅炉升级计划统计表 M1.1](https://www.gov.uk/government/statistics/boiler-upgrade-scheme-statistics-november-2023)。Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+日本[出入境数据](data/jp-travel.csv)取自日本政府観光局 (JNTO) / JAPAN NATIONAL TOURISM ORGANIZATION [2022 年 11 月报告第 3 页](https://www.jnto.go.jp/news/20221221_monthly.pdf#page=3)。2022 年为暂定值或估计值。美国[住宅数据](data/us-housing.csv)来自美国人口普查局与住房和城市发展部的 [2 月](https://www.census.gov/construction/nrc/pdf/newresconst_202002.pdf#page=3)、[3 月](https://www.census.gov/construction/nrc/pdf/newresconst_202003.pdf#page=3)、[4 月](https://www.census.gov/construction/nrc/pdf/newresconst_202004.pdf#page=3)报告。采用各期表 1b 美国全国未季调数值，千套乘以 1,000 换算为套。
+
+[项目标志](assets/mark.svg) · [双语封面](assets/cover.jpg) · [封面源文件](assets/cover.html)

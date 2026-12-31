@@ -24,3 +24,32 @@ class TestEvent(unittest.TestCase):
         with self.assertRaises(ValueError):study(c,rows+rows[-1:])
         with self.assertRaises(ValueError):study(c,[dict(r,snapshot_published_at='2023-09-01') for r in rows])
         with self.assertRaises(ValueError):study(dict(c,event_url='javascript:bad'),rows)
+
+class TestCases(unittest.TestCase):
+    def test_japan(self):
+        case = load(ROOT/'cases/jp-travel.json')
+        a, d = [v['points'][3] for v in case['series']]
+        self.assertEqual((a['current'], a['prior']), (1433100, 42795))
+        self.assertEqual((d['current'], d['prior']), (728757, 102615))
+        self.assertTrue(a['hit'] and d['hit'])
+
+    def test_us_pairs(self):
+        case = load(ROOT/'cases/us-housing.json')
+        self.assertEqual([r['released'] for r in case['sources']],
+                         ['2020-03-18','2020-04-16','2020-05-19'])
+        self.assertEqual([(p['current'], p['prior']) for p in
+                          (v['points'][3] for v in case['series'])],
+                         [(142100,145500),(64000,74300)])
+
+    def test_integrity(self):
+        c=json.loads((ROOT/'cases/us-housing.json').read_text())
+        with (ROOT/'data'/c['data']).open() as f:
+            rows=list(csv.DictReader(f))
+        for override in [dict(release_mode='single'),dict(credit_url='javascript:x'),
+                         dict(en=dict(c['en'], metrics={}))]:
+            with self.assertRaises(ValueError):
+                study(dict(c,**override),rows)
+        with self.assertRaises(ValueError):
+            study(c,[dict(rows[0],source_url='https://example.org'),*rows[1:]])
+        with self.assertRaises(ValueError):
+            study(c,[dict(r,snapshot_published_at='2020-02-25') for r in rows])

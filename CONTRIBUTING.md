@@ -29,7 +29,7 @@ python3 build.py
 | Field / 字段 | Meaning / 约定 |
 |---|---|
 | `month` | YYYY-MM. One row per month after applying the exact string filters in `where`. 按字符串精确筛选后，每月一行。 |
-| `snapshot_published_at` | YYYY-MM-DD. Use one release published after the last month studied. 同一次发布的结果快照，发布日期晚于最后一个观察月。 |
+| `snapshot_published_at` | YYYY-MM-DD. Use a single release after the study window by default. 默认使用观察窗口结束后发布的同一期快照。 |
 | `source_url` | HTTPS link to that release. 该期统计的发布页。 |
 | `metrics` | In JSON, map each count column to its display name. Use nonnegative integers in CSV. 在 JSON 中把计数列名映射到显示名称。CSV 中用非负整数。 |
 | `threshold_pct` | Percent, e.g. 30 means 30%. State how you chose it. 百分比数值，需说明选择依据。 |
@@ -37,6 +37,10 @@ python3 build.py
 The current tool compares the month before the policy took effect, the effective month and the following month against the same three months a year earlier. Supply all six months. For a two-month comparison, sum before dividing. The tool skips growth comparisons when the prior count is zero. Keep annual or quarterly leads in Issues until a suitable comparison exists.
 
 当前工具需要生效前一月、生效月、次月和上年同期，共六个月。两月合计先加总再算同比。上年基数为零时跳过增幅判定。遇到季度或年度资料，可以先用 Issue 留下线索。
+
+For separate monthly releases, set `release_mode` to `monthly_pairs` as in the [US example](cases/us-housing.json). Both rows for each year-over-year comparison must cite the same report, issued after the observation month. Record the table, units, rounding and revisions. See [Japan](cases/jp-travel.json) for a bilingual single-release example. Keep the same metric keys in `metrics` and `en.metrics`. Contributions in one language can start in an Issue.
+
+按月报告可参考[美国示例](cases/us-housing.json)，将 `release_mode` 设为 `monthly_pairs`。每组同比的两行必须来自同一份报告，且发布日期晚于对应观察月。注明表号、单位、舍入和修订方式。单期快照的双语示例见[日本案例](cases/jp-travel.json)。请让 `metrics` 和 `en.metrics` 的键一致。仅有一种语言的材料也可先通过 Issue 提交。
 
 ### Review priorities · 优先复核
 
