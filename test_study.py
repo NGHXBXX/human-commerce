@@ -41,6 +41,16 @@ class TestCases(unittest.TestCase):
                           (v['points'][3] for v in case['series'])],
                          [(142100,145500),(64000,74300)])
 
+    def test_us_missing_month(self):
+        c=json.loads((ROOT/'cases/us-housing.json').read_text(encoding='utf-8'))
+        with (ROOT/'data'/c['data']).open(encoding='utf-8-sig', newline='') as f:
+            rows=list(csv.DictReader(f))
+        study(c, rows)
+        remaining=[r for r in rows if r['month']!='2019-03']
+        self.assertEqual(len(remaining), len(rows)-1)
+        with self.assertRaisesRegex(ValueError, '2019-03'):
+            study(c, remaining)
+
     def test_integrity(self):
         c=json.loads((ROOT/'cases/us-housing.json').read_text())
         with (ROOT/'data'/c['data']).open() as f:
